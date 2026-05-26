@@ -1,0 +1,326 @@
+/*
+ * style.css — Global Stylesheet
+ *
+ * Purpose:
+ *   Applies the project color scheme and typography across all pages.
+ *   Overrides Bootstrap 5 defaults to match the warm, earthy palette.
+ *
+ * Color Scheme:
+ *   #EADDCB — 60% — Warm cream (backgrounds, dominant)
+ *   #AFB388 — 30% — Muted sage (secondary elements, borders, accents)
+ *   #36454F — 10% — Dark charcoal (text, buttons, strong accents)
+ *
+ * Dependencies:
+ *   - Bootstrap 5 CDN (loaded before this file in every page)
+ *
+ * Environment: XAMPP Portable on localhost
+ */
+
+/* ---------------------------------------------------------------------------
+   CSS Variables — single source of truth for the color palette
+--------------------------------------------------------------------------- */
+:root {
+    --color-cream:    #EADDCB;   /* 60% — dominant background */
+    --color-sage:     #AFB388;   /* 30% — secondary, borders, muted UI */
+    --color-charcoal: #36454F;   /* 10% — text, primary buttons, emphasis */
+
+    /* Derived tones for depth */
+    --color-cream-dark:    #ddd0b8;  /* slightly deeper cream for cards */
+    --color-sage-light:    #c9cba8;  /* lighter sage for hover states */
+    --color-charcoal-light:#4e6370;  /* lighter charcoal for softer text */
+
+    --font-main: 'Georgia', 'Times New Roman', serif;
+    --border-radius: 6px;
+    --transition: 0.2s ease;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+body {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-main);
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--color-charcoal);
+    font-family: var(--font-main);
+}
+
+a {
+    color: var(--color-charcoal);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--color-charcoal-light);
+}
+
+/* ---------------------------------------------------------------------------
+   Navbar
+--------------------------------------------------------------------------- */
+.navbar {
+    background-color: var(--color-charcoal) !important;
+    border-bottom: 2px solid var(--color-sage);
+}
+
+.navbar-brand,
+.nav-link {
+    color: var(--color-cream) !important;
+    font-family: var(--font-main);
+    letter-spacing: 0.03em;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    color: var(--color-sage) !important;
+}
+
+.navbar-toggler {
+    border-color: var(--color-sage);
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* ---------------------------------------------------------------------------
+   Cards
+--------------------------------------------------------------------------- */
+.card {
+    background-color: var(--color-cream-dark);
+    border: 1px solid var(--color-sage);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 6px rgba(54, 69, 79, 0.08);
+}
+
+.card-title {
+    color: var(--color-charcoal);
+    font-size: 1rem;
+    font-weight: bold;
+    border-bottom: 1px solid var(--color-sage);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Buttons
+--------------------------------------------------------------------------- */
+.btn-primary {
+    background-color: var(--color-charcoal);
+    border-color: var(--color-charcoal);
+    color: var(--color-cream);
+    transition: background-color var(--transition), border-color var(--transition);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--color-charcoal-light);
+    border-color: var(--color-charcoal-light);
+    color: var(--color-cream);
+}
+
+.btn-secondary {
+    background-color: var(--color-sage);
+    border-color: var(--color-sage);
+    color: var(--color-charcoal);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+    background-color: var(--color-sage-light);
+    border-color: var(--color-sage-light);
+    color: var(--color-charcoal);
+}
+
+.btn-danger {
+    background-color: #a0522d;
+    border-color: #a0522d;
+    color: var(--color-cream);
+}
+
+.btn-danger:hover {
+    background-color: #8b4513;
+    border-color: #8b4513;
+}
+
+.btn-sm {
+    font-size: 0.8rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Forms
+--------------------------------------------------------------------------- */
+.form-control,
+.form-select {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-sage);
+    color: var(--color-charcoal);
+    border-radius: var(--border-radius);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--color-cream);
+    border-color: var(--color-charcoal);
+    color: var(--color-charcoal);
+    box-shadow: 0 0 0 0.2rem rgba(54, 69, 79, 0.18);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #a0522d;
+}
+
+.invalid-feedback {
+    color: #a0522d;
+}
+
+.form-label {
+    color: var(--color-charcoal);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.form-text {
+    color: var(--color-charcoal-light);
+    font-size: 0.8rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Alerts
+--------------------------------------------------------------------------- */
+.alert-success {
+    background-color: #d6e8d0;
+    border-color: #9ab89a;
+    color: #2d4a2d;
+}
+
+.alert-danger {
+    background-color: #f0ddd4;
+    border-color: #c8957a;
+    color: #6b2c10;
+}
+
+.alert-warning {
+    background-color: #f0e8d0;
+    border-color: var(--color-sage);
+    color: var(--color-charcoal);
+}
+
+.alert-info {
+    background-color: var(--color-cream-dark);
+    border-color: var(--color-sage);
+    color: var(--color-charcoal);
+}
+
+/* ---------------------------------------------------------------------------
+   Tables
+--------------------------------------------------------------------------- */
+.table {
+    color: var(--color-charcoal);
+}
+
+.table thead th {
+    background-color: var(--color-charcoal);
+    color: var(--color-cream);
+    border-color: var(--color-charcoal);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.table tbody tr {
+    background-color: var(--color-cream);
+    border-color: var(--color-sage);
+    transition: background-color var(--transition);
+}
+
+.table tbody tr:hover {
+    background-color: var(--color-cream-dark);
+}
+
+.table tbody td {
+    border-color: var(--color-sage);
+    vertical-align: middle;
+}
+
+/* ---------------------------------------------------------------------------
+   Badges
+--------------------------------------------------------------------------- */
+.badge.bg-primary {
+    background-color: var(--color-charcoal) !important;
+}
+
+.badge.bg-secondary {
+    background-color: var(--color-sage) !important;
+    color: var(--color-charcoal) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Misc utility
+--------------------------------------------------------------------------- */
+.bg-light {
+    background-color: var(--color-cream-dark) !important;
+}
+
+.text-muted {
+    color: var(--color-charcoal-light) !important;
+}
+
+hr {
+    border-color: var(--color-sage);
+    opacity: 0.5;
+}
+
+/* ---------------------------------------------------------------------------
+   Landing page hero (index.php)
+--------------------------------------------------------------------------- */
+.hero-section {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+}
+
+.hero-section p {
+    font-size: 1.15rem;
+    color: var(--color-charcoal-light);
+    margin-bottom: 2rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Admin dashboard tables — slightly tighter density
+--------------------------------------------------------------------------- */
+.admin-table td,
+.admin-table th {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive adjustments
+--------------------------------------------------------------------------- */
+@media (max-width: 576px) {
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
